@@ -431,7 +431,6 @@ export class FrontmatterCardRenderer {
         this.updateSiYuanContent(element, newFrontmatterText);
       }
       
-      showMessage(this.plugin?.i18n?.saveSuccess || '保存成功', 2000);
     } catch (error) {
       console.error('Error saving frontmatter:', error);
       showMessage(this.plugin?.i18n?.saveError || '保存失败', 3000);
@@ -439,12 +438,6 @@ export class FrontmatterCardRenderer {
   }
 
   private updateSiYuanContent(element: HTMLElement, newFrontmatterText: string) {
-    const protyleElement = element.closest('.protyle-wysiwyg') as HTMLElement & { protyle?: any };
-    if (!protyleElement?.protyle) {
-      console.error('Cannot find protyle element');
-      return;
-    }
-
     const nodeId = element.getAttribute('data-node-id');
     if (!nodeId) {
       console.error('Cannot find node ID');
@@ -452,10 +445,31 @@ export class FrontmatterCardRenderer {
     }
     
     try {
-      // 使用思源笔记API更新
-      if (protyleElement.protyle.update) {
-        protyleElement.protyle.update(nodeId, newFrontmatterText);
-      }
+      // 使用思源笔记API更新块内容
+      // 注意：这里使用 fetch API 调用思源的内核 API
+      fetch('/api/block/updateBlock', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          id: nodeId,
+          dataType: 'markdown',
+          data: newFrontmatterText
+        })
+      }).then(response => response.json())
+        .then(data => {
+          if (data.code === 0) {
+            showMessage(this.plugin?.i18n?.saveSuccess || '保存成功', 2000);
+          } else {
+            console.error('Failed to update block:', data.msg);
+            showMessage(this.plugin?.i18n?.saveError || '保存失败', 3000);
+          }
+        })
+        .catch(error => {
+          console.error('Error updating SiYuan content:', error);
+          showMessage(this.plugin?.i18n?.saveError || '保存失败', 3000);
+        });
     } catch (error) {
       console.error('Error updating SiYuan content:', error);
     }
@@ -471,16 +485,13 @@ export class FrontmatterCardRenderer {
         card.remove();
       }
       
-      // 恢复原始内容
+      // 恢复原始内容（使用纯文本节点）
       if (originalFrontmatter) {
-        // 使用 innerHTML 清空，然后设置纯文本
+        // 清空内容
         element.innerHTML = '';
-        // 创建一个 div 包装原始文本，符合思源的 DOM 结构
-        const contentDiv = document.createElement('div');
-        contentDiv.setAttribute('contenteditable', 'true');
-        contentDiv.setAttribute('spellcheck', 'false');
-        contentDiv.textContent = originalFrontmatter;
-        element.appendChild(contentDiv);
+        // 创建文本节点来恢复原始 Markdown 内容
+        const textNode = document.createTextNode(originalFrontmatter);
+        element.appendChild(textNode);
       }
       
       // 清理属性
