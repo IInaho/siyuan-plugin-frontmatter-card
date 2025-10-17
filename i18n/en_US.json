@@ -1,0 +1,8 @@
+{
+  "toggleCardRender": "Toggle Card Rendering",
+  "cardRenderEnabled": "Card rendering enabled",
+  "cardRenderDisabled": "Card rendering disabled",
+  "saveSuccess": "Save successful",
+  "saveError": "Save failed",
+  "parseError": "Failed to parse frontmatter"
+}

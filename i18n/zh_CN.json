@@ -1,0 +1,8 @@
+{
+  "toggleCardRender": "切换卡片渲染",
+  "cardRenderEnabled": "卡片渲染已启用",
+  "cardRenderDisabled": "卡片渲染已禁用",
+  "saveSuccess": "保存成功",
+  "saveError": "保存失败",
+  "parseError": "解析frontmatter失败"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "siyuan-plugin-frontmatter-card",
+  "author": "lzy",
+  "url": "https://github.com/lzy/siyuan-plugin-frontmatter-card",
+  "version": "1.1.0",
+  "minAppVersion": "3.3.0",
+  "displayName": {
+    "default": "Frontmatter Card",
+    "zh_CN": "Frontmatter卡片渲染"
+  },
+  "description": {
+    "default": "Render frontmatter content as beautiful cards",
+    "zh_CN": "将frontmatter格式内容渲染为美观的卡片样式"
+  },
+  "readme": {
+    "default": "README.md",
+    "zh_CN": "README_zh_CN.md"
+  },
+  "funding": {
+    "custom": []
+  }
+}
